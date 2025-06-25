@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="BDOTransact Suite" verbose="1">
+    <test name="All Tests">
+        <classes>
+            <class name="org.bdotransact.test.LoginTest"/>
+            <class name="org.bdotransact.test.TXNLookUpPageTest"/>
+
+        </classes>
+    </test>
+    <listeners>
+        <listener class-name="org.bdotransact.utils.TestListener" />
+    </listeners>
+</suite>

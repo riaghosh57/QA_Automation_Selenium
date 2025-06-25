@@ -1,0 +1,61 @@
+package org.bdotransact.utils;
+
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+
+public class ExcelReader {
+    private Sheet sheet;
+
+    public ExcelReader(String filePath, String sheetName) throws IOException {
+        FileInputStream fis = new FileInputStream(filePath);
+        Workbook workbook = new XSSFWorkbook(fis);
+        this.sheet = workbook.getSheet(sheetName);
+    }
+
+    public String getPOSDataForBrand(String messageType, String entryMode, String conditionCode, String brand) {
+        int brandColumn = getBrandColumnIndex(brand);
+        int lastRowNum = sheet.getLastRowNum();
+
+
+        for (int i = 3; i <= lastRowNum; i++) {
+            Row row = sheet.getRow(i);
+            if (row == null) continue;
+
+            String xlMsgType = getCellValue(row.getCell(0));
+            String xlEntryMode = getCellValue(row.getCell(1));
+            String xlCondCode = getCellValue(row.getCell(2));
+            System.out.println("🔎 Checking Excel row:");
+            System.out.println("MessageType: UI=" + messageType + ", Excel=" + xlMsgType);
+            System.out.println("EntryMode:   UI=" + entryMode + ", Excel=" + xlEntryMode);
+            System.out.println("CondCode:    UI=" + conditionCode + ", Excel=" + xlCondCode);
+            if (messageType.equals(xlMsgType) && entryMode.equals(xlEntryMode) && conditionCode.equals(xlCondCode)) {
+
+                return getCellValue(row.getCell(brandColumn));
+            }
+        }
+
+        return null;
+    }
+
+    private int getBrandColumnIndex(String brand) {
+        return switch (brand.toLowerCase()) {
+            case "visa" -> 5;
+            case "mastercard" -> 6;
+            case "jcb" -> 7;
+            case "amex" -> 8;
+            case "diners" -> 9;
+            case "upi" -> 10;
+            default -> throw new IllegalArgumentException("Invalid brand: " + brand);
+        };
+    }
+
+    private String getCellValue(Cell cell) {
+        if (cell == null) return "";
+        DataFormatter formatter = new DataFormatter();
+        return formatter.formatCellValue(cell).trim(); // <- Ensures "0051" not become "51"
+
+    }
+}

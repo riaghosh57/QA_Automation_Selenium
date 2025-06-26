@@ -24,4 +24,18 @@ public class ScreenshotUtil {
         }
         return path;
     }
+
+    public static void cleanScreenshotDirectory() {
+        File screenshotDir = new File("test-output/screenshots");
+        if (screenshotDir.exists() && screenshotDir.isDirectory()) {
+            File[] files = screenshotDir.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    if (file.isFile()) {
+                        file.delete();
+                    }
+                }
+            }
+        }
+    }
 }

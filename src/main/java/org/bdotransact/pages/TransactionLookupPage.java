@@ -15,8 +15,9 @@ public class TransactionLookupPage {
     private final By startDATETextField = By.xpath("(//input[@placeholder='dd/mm/yyyy'])[1]");
     private final By endDATETextField = By.xpath("(//input[@placeholder='dd/mm/yyyy'])[2]");
     private final By searchButton = By.xpath("//span[normalize-space()='Search']");
-    private final By txnViewLink = By.xpath("//td[contains(text(), '3341663549721481.232')]/parent::tr//a[text()='View']");
-
+    private By getTxnViewLink(String txnNumber) {
+        return By.xpath("//td[contains(text(), '" + txnNumber + "')]/parent::tr//a[text()='View']");
+    }
     public TransactionLookupPage(WebDriver driver) {
         this.driver = driver;
     }
@@ -35,9 +36,13 @@ public class TransactionLookupPage {
         sleep(5000);
     }
 
-    public void navigateToTxnDetailsPage() {
+    public void navigateToTxnDetailsPage(String txnNumber) {
+        By txnViewLink = getTxnViewLink(txnNumber);
+        WebElement element = driver.findElement(txnViewLink);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+        sleep(3000);
         WaitUtil.waitAndClick(driver, txnViewLink);
-        sleep(10000);
+        sleep(3000);
     }
 
 

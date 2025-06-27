@@ -25,7 +25,7 @@ public class TXNLookupDetailsPage {
     }
 
 
-    public void checkPOSData() throws IOException {
+    public void checkPOSData(String cardNumber) throws IOException {
         String messageTypeText = getText(getMessageTypeValue()).trim();
         String posConditionCodeText = getText(getPosConditionCodeValue()).split("\\|")[0].trim();
         String posEntryModeText = getText(getPosEntryModeValue()).split("\\|")[0].trim();
@@ -34,12 +34,13 @@ public class TXNLookupDetailsPage {
         WebElement element = driver.findElement(POSHeading);
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
 
-        System.out.println("Message Type       : " + messageTypeText);
+        /*System.out.println("Message Type       : " + messageTypeText);
         System.out.println("POS Condition Code : " + posConditionCodeText);
         System.out.println("POS Entry Mode     : " + posEntryModeText);
-        System.out.println("POS Data Captured  : " + posDataText);
+        System.out.println("POS Data Captured  : " + posDataText);*/
 
-        String brand = "MasterCard";
+        String brand = getCardBrandFromCardNumber(cardNumber);
+        System.out.println("🔍 Detected Card Brand: " + brand);
         ExcelReader reader = new ExcelReader("src/test/resources/Auths and POS Reference Values.xlsx", "Scheme Auth POS Data"); // TODO: Externalize path
         String expectedPOSData = reader.getPOSDataForBrand(messageTypeText, posEntryModeText, posConditionCodeText, brand);
 
@@ -54,6 +55,18 @@ public class TXNLookupDetailsPage {
         }
     }
 
+    private String getCardBrandFromCardNumber(String cardNumber) {
+        if (cardNumber == null || cardNumber.length() < 2) return "Unknown";
+
+        if (cardNumber.startsWith("4")) return "Visa";
+        if (cardNumber.startsWith("5")) return "MasterCard";
+        if (cardNumber.startsWith("6")) return "UPI";
+        if (cardNumber.startsWith("37")) return "Amex";
+        if (cardNumber.startsWith("36")) return "DCI";
+        if (cardNumber.startsWith("35")) return "JCB";
+
+        return "Unknown";
+    }
     public void navigateToTxnSearchPage() throws InterruptedException {
         driver.findElement(BackButton).click();
         Thread.sleep(5000);

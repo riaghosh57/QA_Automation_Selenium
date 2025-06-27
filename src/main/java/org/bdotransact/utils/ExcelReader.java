@@ -5,6 +5,8 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ExcelReader {
     private Sheet sheet;
@@ -27,10 +29,10 @@ public class ExcelReader {
             String xlMsgType = getCellValue(row.getCell(0));
             String xlEntryMode = getCellValue(row.getCell(1));
             String xlCondCode = getCellValue(row.getCell(2));
-            System.out.println("🔎 Checking Excel row:");
+            /*System.out.println("🔎 Checking Excel row:");
             System.out.println("MessageType: UI=" + messageType + ", Excel=" + xlMsgType);
             System.out.println("EntryMode:   UI=" + entryMode + ", Excel=" + xlEntryMode);
-            System.out.println("CondCode:    UI=" + conditionCode + ", Excel=" + xlCondCode);
+            System.out.println("CondCode:    UI=" + conditionCode + ", Excel=" + xlCondCode);*/
             if (messageType.equals(xlMsgType) && entryMode.equals(xlEntryMode) && conditionCode.equals(xlCondCode)) {
 
                 return getCellValue(row.getCell(brandColumn));
@@ -57,5 +59,32 @@ public class ExcelReader {
         DataFormatter formatter = new DataFormatter();
         return formatter.formatCellValue(cell).trim(); // <- Ensures "0051" not become "51"
 
+    }
+    public Object[][] getAllRowsAsDataProvider(int startRow, int columnCount) {
+        List<Object[]> dataList = new ArrayList<>();
+
+        int lastRowNum = sheet.getLastRowNum();
+        for (int i = startRow; i <= lastRowNum; i++) {
+            Row row = sheet.getRow(i);
+            if (row == null || isRowEmpty(row)) continue;
+
+            Object[] rowData = new Object[columnCount];
+            for (int j = 0; j < columnCount; j++) {
+                Cell cell = row.getCell(j);
+                rowData[j] = getCellValue(cell);
+            }
+            dataList.add(rowData);
+        }
+
+        return dataList.toArray(new Object[0][]);
+    }
+    private boolean isRowEmpty(Row row) {
+        if (row == null) return true;
+        for (Cell cell : row) {
+            if (cell != null && !getCellValue(cell).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

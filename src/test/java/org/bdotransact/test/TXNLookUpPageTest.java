@@ -2,7 +2,9 @@ package org.bdotransact.test;
 
 import org.bdotransact.pages.TXNLookupDetailsPage;
 import org.bdotransact.pages.TransactionLookupPage;
+import org.bdotransact.utils.ExcelReader;
 import org.testng.Assert;
+import org.testng.Reporter;
 import org.testng.annotations.*;
 
 import java.io.IOException;
@@ -35,7 +37,7 @@ public class TXNLookUpPageTest extends BaseTest {
 
     @Test(priority = 3, description = "Validates POS Data against Excel reference", enabled = false)
     public void testPOSData() throws IOException {
-        txnLookupDetailsPage.checkPOSData();
+       // txnLookupDetailsPage.checkPOSData();
     }
 
 
@@ -48,15 +50,17 @@ public class TXNLookUpPageTest extends BaseTest {
     }
 
     @Test(dependsOnMethods = "testLogin",
-            dataProvider = "txnSearchData2",
+            dataProvider = "txnSearchDataFromExcel",
             priority = 5,
             description = "Validates POS Data for multiple txns",
             enabled = true)
-    public void verifyPOSDataForMultipleTransactions(String startDate, String endDate, String cardNumber, String txnNumber) throws IOException {
+    public void verifyPOSDataForMultipleTransactions(String startDate, String endDate, String cardNumber, String txnNumber, String description) throws IOException {
+        Reporter.log("📝 Running test: " + description, true); // 'true' makes it show in console too
+       // System.out.println("📝 Running test: " + description);
         transactionLookupPage.navigateToTxnLookupPage();
         transactionLookupPage.searchForTxn(startDate, endDate, cardNumber);
         transactionLookupPage.navigateToTxnDetailsPage(txnNumber);
-        txnLookupDetailsPage.checkPOSData();
+        txnLookupDetailsPage.checkPOSData(cardNumber);
     }
 
     @DataProvider(name = "txnSearchData")
@@ -75,6 +79,14 @@ public class TXNLookUpPageTest extends BaseTest {
                 {"25/06/2025", "26/06/2025", "6250330106935104", "0001000150925409.325"},
                 // Add more rows with distinct data
         };
+    }
+
+    @DataProvider(name = "txnSearchDataFromExcel")
+    public Object[][] txnSearchDataFromExcel() throws IOException {
+        String filePath = "src/test/resources/SearchTestData.xlsx";
+        String sheetName = "SearchInputs";
+        ExcelReader reader = new ExcelReader(filePath, sheetName);
+        return reader.getAllRowsAsDataProvider(1, 5);
     }
 
     /*

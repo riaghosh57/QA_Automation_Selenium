@@ -33,6 +33,14 @@ public class WaitUtil {
                         .executeScript("return document.readyState").equals("complete")
         );
     }
+    public static void waitShort() {
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
 }
 
 

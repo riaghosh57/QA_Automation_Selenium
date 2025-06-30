@@ -25,7 +25,7 @@ public class TXNLookupDetailsPage {
     }
 
 
-    public void checkPOSData(String cardNumber) throws IOException {
+    public boolean checkPOSData(String cardNumber) throws IOException {
         String messageTypeText = getText(getMessageTypeValue()).trim();
         String posConditionCodeText = getText(getPosConditionCodeValue()).split("\\|")[0].trim();
         String posEntryModeText = getText(getPosEntryModeValue()).split("\\|")[0].trim();
@@ -46,12 +46,16 @@ public class TXNLookupDetailsPage {
 
         if (expectedPOSData == null) {
             System.out.println("⚠️ No matching data in Excel for the provided input.");
+            return false;
         } else if (expectedPOSData.equals(posDataText)) {
             System.out.println("✅ POS Data matches for " + brand);
+            return true;
+
         } else {
             System.out.println("❌ POS Data mismatch for " + brand);
             System.out.println("Expected: " + expectedPOSData);
             System.out.println("Actual  : " + posDataText);
+            return false;
         }
     }
 

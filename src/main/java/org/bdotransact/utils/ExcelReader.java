@@ -71,7 +71,7 @@ public class ExcelReader {
             Object[] rowData = new Object[columnCount];
             for (int j = 0; j < columnCount; j++) {
                 Cell cell = row.getCell(j);
-                rowData[j] = getCellValue(cell);
+                rowData[j] = getCellValue(cell).trim();
             }
             dataList.add(rowData);
         }

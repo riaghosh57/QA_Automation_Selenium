@@ -56,11 +56,16 @@ public class TXNLookUpPageTest extends BaseTest {
             enabled = true)
     public void verifyPOSDataForMultipleTransactions(String startDate, String endDate, String cardNumber, String txnNumber, String description) throws IOException {
         Reporter.log("📝 Running test: " + description, true); // 'true' makes it show in console too
-       // System.out.println("📝 Running test: " + description);
         transactionLookupPage.navigateToTxnLookupPage();
         transactionLookupPage.searchForTxn(startDate, endDate, cardNumber);
         transactionLookupPage.navigateToTxnDetailsPage(txnNumber);
-        txnLookupDetailsPage.checkPOSData(cardNumber);
+        boolean testresult = txnLookupDetailsPage.checkPOSData(cardNumber);
+        if(!testresult){
+            Assert.fail("❌ POS Data mismatch for card: " + cardNumber + description);
+        }
+        else {
+            Assert.assertTrue(true, "✅ POS Data matched for card: " + cardNumber + " " + description);
+        }
     }
 
     @DataProvider(name = "txnSearchData")
@@ -83,7 +88,7 @@ public class TXNLookUpPageTest extends BaseTest {
 
     @DataProvider(name = "txnSearchDataFromExcel")
     public Object[][] txnSearchDataFromExcel() throws IOException {
-        String filePath = "src/test/resources/SearchTestData.xlsx";
+        String filePath = "src/test/resources/SearchTestData_Cleaned.xlsx";
         String sheetName = "SearchInputs";
         ExcelReader reader = new ExcelReader(filePath, sheetName);
         return reader.getAllRowsAsDataProvider(1, 5);

@@ -3,7 +3,7 @@
     <test name="All Tests">
         <classes>
             <class name="org.bdotransact.test.LoginTest"/>
-            <class name="org.bdotransact.test.TXNLookUpPageTest"/>
+            <class name="org.bdotransact.test.TXNDetailsPageTest"/>
 
         </classes>
     </test>

@@ -34,10 +34,10 @@ public class TXNLookupDetailsPage {
         WebElement element = driver.findElement(POSHeading);
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
 
-        /*System.out.println("Message Type       : " + messageTypeText);
+        System.out.println("Message Type       : " + messageTypeText);
         System.out.println("POS Condition Code : " + posConditionCodeText);
         System.out.println("POS Entry Mode     : " + posEntryModeText);
-        System.out.println("POS Data Captured  : " + posDataText);*/
+        System.out.println("POS Data Captured  : " + posDataText);
 
         String brand = getCardBrandFromCardNumber(cardNumber);
         System.out.println("🔍 Detected Card Brand: " + brand);

@@ -36,16 +36,21 @@ public class TransactionLookupPage {
     }
 
     public void navigateToTxnLookupPage() {
+        //click on Transaction Tab
         WaitUtil.waitAndClick(driver, menuButton);
+        //Click on Transaction look up
         WaitUtil.waitAndClick(driver, submenuButton);
-        WaitUtil.waitShort();  // Better to use wait here if possible
+        WaitUtil.waitShort();
     }
 
     public void searchForTxn(String startDate, String endDate, String cardNumber) {
+        //enter the txn start date
         setInputUsingJS(driver.findElement(startDateInput), startDate);
+        //enter the txn end date
         setInputUsingJS(driver.findElement(endDateInput), endDate);
+        //enter the card number
         setInputUsingJS(driver.findElement(cardNumberTextField), cardNumber);
-
+        //click on the search button
         driver.findElement(searchButton).click();
         WaitUtil.waitShort();
     }

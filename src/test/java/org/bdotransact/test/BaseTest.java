@@ -24,7 +24,7 @@ public class BaseTest {
         ExtentSparkReporter spark = new ExtentSparkReporter("test-output/ExtentReport.html");
         extent.attachReporter(spark);
         extent.setSystemInfo("Project", "BDO Transact");
-        extent.setSystemInfo("Tester", "Your Name");
+        extent.setSystemInfo("Tester", "Ria");
     }
 
     public void setUp(String browser) {

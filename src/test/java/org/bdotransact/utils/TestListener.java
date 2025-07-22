@@ -32,7 +32,7 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        BaseTest.extent.createTest(result.getName()).log(Status.PASS, "Test Passed");
+        //BaseTest.extent.createTest(result.getName()).log(Status.PASS, "Test Passed");
     }
 
     @Override

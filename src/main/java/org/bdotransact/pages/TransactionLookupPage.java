@@ -14,14 +14,11 @@ public class TransactionLookupPage {
     // Locators
     private final By menuButton = By.xpath("//nav//ul/li[9]//button/span");
     private final By submenuButton = By.xpath("//div[@role='menu']//div[contains(@class,'v-list-item')]");
-
     private final By posEFTRadioBtn = By.xpath("//label[normalize-space()='Search POS/EFT Transactions']");
     private final By stipRadioBtn = By.xpath("//label[normalize-space()='Search TLF01_STIP Transactions']");
-
     private final By cardNumberTextField = By.id("card_number");
     private final By startDateInput = By.xpath("(//input[@placeholder='dd/mm/yyyy'])[1]");
     private final By endDateInput = By.xpath("(//input[@placeholder='dd/mm/yyyy'])[2]");
-
     private final By searchButton = By.xpath("//span[normalize-space()='Search']");
     private final By rowsPerPageContainer = By.xpath("//div[contains(@class, 'v-select__selections')]");
     private final By option50 = By.xpath("//div[@role='option' and normalize-space()='50']");

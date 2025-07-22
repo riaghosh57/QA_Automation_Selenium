@@ -1,5 +1,6 @@
 package org.bdotransact.pages;
 
+import com.aventstack.extentreports.ExtentTest;
 import org.bdotransact.utils.ExcelReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -25,7 +26,7 @@ public class TXNLookupDetailsPage {
     }
 
 
-    public boolean checkPOSData(String cardNumber) throws IOException {
+    public boolean checkPOSData(String cardNumber, ExtentTest extentTest) throws IOException {
         String messageTypeText = getText(getMessageTypeValue()).trim();
         String posConditionCodeText = getText(getPosConditionCodeValue()).split("\\|")[0].trim();
         String posEntryModeText = getText(getPosEntryModeValue()).split("\\|")[0].trim();
@@ -39,24 +40,39 @@ public class TXNLookupDetailsPage {
         System.out.println("POS Entry Mode     : " + posEntryModeText);
         System.out.println("POS Data Captured  : " + posDataText);
 
+
         String brand = getCardBrandFromCardNumber(cardNumber);
         System.out.println("🔍 Detected Card Brand: " + brand);
         ExcelReader reader = new ExcelReader("src/test/resources/Auths and POS Reference Values.xlsx", "Scheme Auth POS Data"); // TODO: Externalize path
         String expectedPOSData = reader.getPOSDataForBrand(messageTypeText, posEntryModeText, posConditionCodeText, brand);
 
+
         if (expectedPOSData == null) {
-            System.out.println("⚠️ No matching data in Excel for the provided input.");
+            System.out.println("⚠️ No matching data in Excel for the provided input." + " " + brand);
+            extentTest.info("Card Brand  : " + brand);
+            extentTest.info("Message Type on UI       : " + messageTypeText);
+            extentTest.info("POS Condition Code on UI : " + posConditionCodeText);
+            extentTest.info("POS Entry Mode on UI     : " + posEntryModeText);
+            extentTest.info("POS Data Captured on UI  : " + posDataText);
+            extentTest.info("<span style='color:orange;'>⚠️ No matching data in Excel for the provided input.</span>");
             return false;
+
         } else if (expectedPOSData.equals(posDataText)) {
             System.out.println("✅ POS Data matches for " + brand);
+            extentTest.info("✅ POS Data Matches for <b>" + brand + "</b>");
             return true;
 
         } else {
             System.out.println("❌ POS Data mismatch for " + brand);
             System.out.println("Expected: " + expectedPOSData);
             System.out.println("Actual  : " + posDataText);
+            extentTest.info("🔍 POS Data mismatch for: <b>" + brand + "</b>");
+            extentTest.info("🔍 Expected POS Data: <span style='color:green;'>" + expectedPOSData + "</span>");
+            extentTest.info("📌 Actual POS Data: <span style='color:red;'>" + posDataText + "</span>");
             return false;
         }
+
+
     }
 
     private String getCardBrandFromCardNumber(String cardNumber) {

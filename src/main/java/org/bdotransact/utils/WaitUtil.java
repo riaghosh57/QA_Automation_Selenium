@@ -35,7 +35,7 @@ public class WaitUtil {
     }
     public static void waitShort() {
         try {
-            Thread.sleep(3000);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

@@ -6,7 +6,9 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ExcelReader {
     private Sheet sheet;
@@ -29,10 +31,7 @@ public class ExcelReader {
             String xlMsgType = getCellValue(row.getCell(0));
             String xlEntryMode = getCellValue(row.getCell(1));
             String xlCondCode = getCellValue(row.getCell(2));
-            /*System.out.println("🔎 Checking Excel row:");
-            System.out.println("MessageType: UI=" + messageType + ", Excel=" + xlMsgType);
-            System.out.println("EntryMode:   UI=" + entryMode + ", Excel=" + xlEntryMode);
-            System.out.println("CondCode:    UI=" + conditionCode + ", Excel=" + xlCondCode);*/
+
             if (messageType.equals(xlMsgType) && entryMode.equals(xlEntryMode) && conditionCode.equals(xlCondCode)) {
 
                 return getCellValue(row.getCell(brandColumn));
@@ -87,4 +86,45 @@ public class ExcelReader {
         }
         return true;
     }
+
+    public Map<String, String> loadResponseActionCodeMap(String responseCodeHeader, String actionCodeHeader) {
+        Map<String, String> map = new HashMap<>();
+
+        Row headerRow = sheet.getRow(0);
+        if (headerRow == null) {
+            throw new IllegalArgumentException("Header row is missing in sheet.");
+        }
+
+        int responseCol = -1;
+        int actionCol = -1;
+
+        for (Cell cell : headerRow) {
+            String header = getCellValue(cell);
+            if (header.equalsIgnoreCase(responseCodeHeader)) {
+                responseCol = cell.getColumnIndex();
+            } else if (header.equalsIgnoreCase(actionCodeHeader)) {
+                actionCol = cell.getColumnIndex();
+            }
+        }
+
+        if (responseCol == -1 || actionCol == -1) {
+            throw new IllegalArgumentException("Headers not found: " + responseCodeHeader + ", " + actionCodeHeader);
+        }
+
+        int lastRowNum = sheet.getLastRowNum();
+        for (int i = 1; i <= lastRowNum; i++) {
+            Row row = sheet.getRow(i);
+            if (row == null || isRowEmpty(row)) continue;
+
+            String responseCode = getCellValue(row.getCell(responseCol));
+            String actionCode = getCellValue(row.getCell(actionCol));
+
+            if (!responseCode.isEmpty() && !actionCode.isEmpty()) {
+                map.put(responseCode, actionCode);
+            }
+        }
+
+        return map;
+    }
+
 }

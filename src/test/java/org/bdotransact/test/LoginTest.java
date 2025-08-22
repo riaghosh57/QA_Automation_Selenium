@@ -2,8 +2,13 @@ package org.bdotransact.test;
 
 import org.bdotransact.pages.LoginPage;
 import org.bdotransact.pages.BrowserWarningPage;
+import org.bdotransact.utils.DBUtil;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.Statement;
 
 public class LoginTest extends BaseTest {
 
@@ -27,6 +32,11 @@ public class LoginTest extends BaseTest {
         System.out.println("Page Title: " + actualTitle);
 
         String expectedTitle = "BDO Transact";
+
+        //verify if application is landed in the home page by comparing page title
         Assert.assertEquals(actualTitle, expectedTitle, "Page title after login does not match!");
+
+
+
     }
 }

@@ -1,4 +1,4 @@
-package org.bdotransact.utils;
+package org.test.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public class DBUtil {
 
-    private static final String DB_URL = "jdbc:oracle:thin:@18.219.29.63:1522:orcl19";
-    private static final String DB_USERNAME = "EQUITABLE";
-    private static final String DB_PASSWORD = "EQUITABLE";
+    private static final String DB_URL = "";
+    private static final String DB_USERNAME = "";
+    private static final String DB_PASSWORD = "";
 
     private static Connection connection = null;
 

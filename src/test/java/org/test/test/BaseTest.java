@@ -1,8 +1,8 @@
-package org.bdotransact.test;
+package org.test.test;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
-import org.bdotransact.utils.ScreenshotUtil;
+import org.test.utils.ScreenshotUtil;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -23,19 +23,19 @@ public class BaseTest {
         extent = new ExtentReports();
         ExtentSparkReporter spark = new ExtentSparkReporter("test-output/ExtentReport.html");
         extent.attachReporter(spark);
-        extent.setSystemInfo("Project", "BDO Transact");
+        extent.setSystemInfo("Project", "");
         extent.setSystemInfo("Tester", "Ria");
     }
 
     public void setUp(String browser) {
         switch (browser.toLowerCase()) {
             case "chrome":
-                System.setProperty("webdriver.chrome.driver", "C:/Users/107718/Documents/Driver/chromedriver.exe");
+                System.setProperty("webdriver.chrome.driver", "");
                 driver = new ChromeDriver();
                 break;
 
             case "firefox":
-                System.setProperty("webdriver.gecko.driver", "C:/Users/107718/Documents/Driver/geckodriver.exe");
+                System.setProperty("webdriver.gecko.driver", "");
                 driver = new FirefoxDriver();
                 break;
 

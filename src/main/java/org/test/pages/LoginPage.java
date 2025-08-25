@@ -1,6 +1,6 @@
-package org.bdotransact.pages;
+package org.test.pages;
 
-import org.bdotransact.utils.WaitUtil;
+import org.test.utils.WaitUtil;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 

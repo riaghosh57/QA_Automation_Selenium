@@ -1,8 +1,8 @@
-package org.bdotransact.utils;
+package org.test.utils;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
-import org.bdotransact.test.BaseTest;
+import org.test.test.BaseTest;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 

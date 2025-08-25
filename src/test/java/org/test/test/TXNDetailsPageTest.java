@@ -1,9 +1,9 @@
-package org.bdotransact.test;
+package org.test.test;
 
 import com.aventstack.extentreports.ExtentTest;
-import org.bdotransact.pages.TXNLookupDetailsPage;
-import org.bdotransact.pages.TransactionLookupPage;
-import org.bdotransact.utils.ExcelReader;
+import org.test.pages.TXNLookupDetailsPage;
+import org.test.pages.TransactionLookupPage;
+import org.test.utils.ExcelReader;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.Reporter;

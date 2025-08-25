@@ -1,8 +1,8 @@
-package org.bdotransact.pages;
+package org.test.pages;
 
 import com.aventstack.extentreports.ExtentTest;
-import org.bdotransact.utils.DBUtil;
-import org.bdotransact.utils.ExcelReader;
+import org.test.utils.DBUtil;
+import org.test.utils.ExcelReader;
 import org.openqa.selenium.*;
 
 import java.io.IOException;

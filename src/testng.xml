@@ -3,13 +3,13 @@
 <suite name="BDOTransact Suite" verbose="1">
     <test name="All Tests">
         <classes>
-            <class name="org.bdotransact.test.LoginTest"/>
-            <class name="org.bdotransact.test.TXNDetailsPageTest"/>
+            <class name="org.test.test.LoginTest"/>
+            <class name="org.test.test.TXNDetailsPageTest"/>
 
         </classes>
     </test>
     <listeners>
-        <listener class-name="org.bdotransact.utils.TestListener" />
+        <listener class-name="org.test.utils.TestListener" />
     </listeners>
 </suite>
 -->
@@ -22,14 +22,14 @@
     <classes>
 
         <!-- Include only testLogin from LoginTest -->
-        <class name="org.bdotransact.test.LoginTest">
+        <class name="org.test.test.LoginTest">
             <methods>
                 <include name="testLogin"/>
             </methods>
         </class>
 
         <!-- Include only verifyActionCode from TXNDetailsPageTest -->
-        <class name="org.bdotransact.test.TXNDetailsPageTest">
+        <class name="org.test.test.TXNDetailsPageTest">
             <methods>
                 <include name="verifyEDQPValues"/>
                <!-- <include name="verifyActionCode"/>-->
@@ -40,7 +40,7 @@
 </test>
 
 <listeners>
-    <listener class-name="org.bdotransact.utils.TestListener"/>
+    <listener class-name="org.test.utils.TestListener"/>
 </listeners>
 </suite>
 

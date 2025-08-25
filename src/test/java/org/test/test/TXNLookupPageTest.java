@@ -1,12 +1,8 @@
-package org.bdotransact.test;
+package org.test.test;
 
-import org.bdotransact.pages.TXNLookupDetailsPage;
-import org.bdotransact.pages.TransactionLookupPage;
-import org.bdotransact.utils.ExcelReader;
+import org.test.pages.TransactionLookupPage;
 import org.testng.Assert;
-import org.testng.Reporter;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.io.IOException;
